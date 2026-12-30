@@ -10,10 +10,18 @@ _Avoid_: backlog manager, backlog backend, issue host
 
 **Issue**:
 A single tracked unit of work inside an **Issue tracker**: a bug, task, spec, or slice produced by `to-tickets`.
-_Avoid_: ticket (use only when quoting external systems that call them tickets, or for a **Decision ticket**, see below)
+_Avoid_: ticket (use only when quoting external systems that call them tickets, or for a **Decision ticket** or **Smoke ticket**, see below)
 
 **Decision ticket**:
 A `wayfinder` unit: a child **Issue** of a `wayfinder:map` holding a *question* whose resolution is a decision, not a slice of a build to execute. The **decision** qualifier is what keeps it distinct from an implementation ticket; `wayfinder` introduces the term, then uses "ticket".
+
+**Smoke ticket**:
+An **Issue** that `to-tickets` adds to a breakdown so a person verifies, on the running app, the slices that block it. It holds a list of **Smoke checks**, carries the `ready-for-human` **Triage role**, and is blocked by every slice it verifies. The **smoke** qualifier is what keeps it distinct from an implementation ticket.
+_Avoid_: verification issue, QA ticket, test ticket
+
+**Smoke check**:
+A single step inside a **Smoke ticket**: an action on the running app plus the outcome expected from it, describing behaviour rather than files or commands.
+_Avoid_: smoke test (ambiguous between one check and the whole **Smoke ticket**)
 
 **Triage role**:
 A canonical state-machine label applied to an **Issue** during triage (e.g. `needs-triage`, `ready-for-afk`). Each role maps to a real label string in the **Issue tracker** via `docs/agents/triage-labels.md`.
@@ -31,6 +39,7 @@ _Avoid_: child issue, subtask, ticket
 - An **Issue tracker** holds many **Issues**
 - An **Issue** carries one **Triage role** at a time
 - A **Decision ticket** is an **Issue** (a child of a `wayfinder:map`)
+- A **Smoke ticket** is an **Issue**; it holds one or more **Smoke checks** and is blocked by the slices it verifies
 - A **Parent issue** owns many **Sub-issues**; a **Sub-issue** has exactly one **Parent issue** and never owns Sub-issues of its own
 
 ## Flagged ambiguities
