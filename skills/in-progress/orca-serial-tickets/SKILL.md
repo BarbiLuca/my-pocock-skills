@@ -20,6 +20,7 @@ Each check ends the run with a message naming what failed.
 1. **Spec template**: `~/.orca/templates/ticket-worker.md` exists. Note its six placeholders: `TICKET_ID`, `TICKET_TITLE`, `TICKET_FILE`, `BRANCH`, `BASE_BRANCH`, `MERGE_FLAG`.
 2. **Permission rules**: no `permissions.ask` rule in `~/.claude/settings.json` or in the project's `.claude/settings*.json` matches `git push` or `gh pr merge`. An `ask` rule prompts in every permission mode, so each worker would wait on a person at push and at merge.
 3. **Orca repo**: `orca repo list --json` lists the current repository. Keep its `id`, `worktreeBaseRef`, and `hookSettings`.
+4. **Project check**: when the project's rules (`CLAUDE.md` and the files it points to) define a check to run before a run of tickets, run it and do what it says before building the queue.
 
 ## 2. Queue
 
@@ -62,4 +63,5 @@ At the end, complete or stopped:
 - per ticket: the pull request, the merge commit, and the worker's three-sentence summary;
 - when stopped: the failure as the worker reported it, the worktree path, and the tickets left in the queue;
 - every question passed to the user, with the answer;
+- when the project's rules define something to prepare at the end of a run, prepare it and put its link first. Creating that Linear issue is allowed; ticket states still change only through the merge;
 - when preflight found no `permissions.ask` rule for `git push` or `gh pr merge`, a reminder that the user may have removed them for this run and should restore them once no run needs them.
