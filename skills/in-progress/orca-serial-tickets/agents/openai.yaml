@@ -1,0 +1,5 @@
+interface:
+  display_name: "Orca Serial Tickets"
+  short_description: "Implement Linear tickets one at a time in Orca workers"
+policy:
+  allow_implicit_invocation: false
